@@ -30,4 +30,33 @@ public class OrdenamientoQuickSort {
 
         int temp = arr[i + 1];
         arr[i + 1] = arr[fin];
-        arr[fin] = temp
+        arr[fin] = temp;
+
+        return i + 1;
+    }
+
+    public static int[] leerArchivo(String nombreArchivo) {
+        ArrayList<Integer> numeros = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(nombreArchivo))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                // Permitimos números separados por comas, espacios o saltos
+                String[] partes = linea.split("[,\\s]+");
+                for (String p : partes) {
+                    if (!p.trim().isEmpty()) {
+                        numeros.add(Integer.parseInt(p.trim()));
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error al leer el archivo: " + e.getMessage());
+            System.exit(1);
+        } catch (NumberFormatException e) {
+            System.out.println("El archivo contiene valores no numéricos.");
+            System.exit(1);
+        }
+        return numeros.stream().mapToInt(i -> i).toArray();
+
+    }
+
