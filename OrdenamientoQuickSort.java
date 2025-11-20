@@ -21,7 +21,6 @@ public class OrdenamientoQuickSort {
         for (int j = inicio; j < fin; j++) {
             if (arr[j] < pivot) {
                 i++;
-
                 int temp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = temp;
@@ -41,7 +40,6 @@ public class OrdenamientoQuickSort {
         try (BufferedReader br = new BufferedReader(new FileReader(nombreArchivo))) {
             String linea;
             while ((linea = br.readLine()) != null) {
-                // Permitimos números separados por comas, espacios o saltos
                 String[] partes = linea.split("[,\\s]+");
                 for (String p : partes) {
                     if (!p.trim().isEmpty()) {
@@ -60,3 +58,32 @@ public class OrdenamientoQuickSort {
 
     }
 
+    public static void guardarArchivo(String nombreArchivo, int[] datos) {
+        try (FileWriter fw = new FileWriter(nombreArchivo)) {
+            for (int num : datos) {
+                fw.write(num + " ");
+            }
+            System.out.println("Archivo '" + nombreArchivo + "' guardado correctamente.");
+        } catch (IOException e) {
+            System.out.println("Error al guardar archivo: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        String archivoEntrada = "numeros.txt";
+        String archivoSalida = "numeros_ordenados.txt";
+
+        System.out.println("Leyendo archivo: " + archivoEntrada);
+        int[] numeros = leerArchivo(archivoEntrada);
+
+        System.out.println("Números originales:");
+        for (int n : numeros) System.out.print(n + " ");
+
+        quickSort(numeros, 0, numeros.length - 1);
+
+        System.out.println("\n\nNúmeros ordenados:");
+        for (int n : numeros) System.out.print(n + " ");
+
+        guardarArchivo(archivoSalida, numeros);
+    }
+}
